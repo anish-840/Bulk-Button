@@ -1,0 +1,32 @@
+{
+  "ratings": {
+    "stars": {
+      "label": "Ratings"
+    },
+    "home": {
+      "recommendationText": "Recommended Product!"
+    }
+  },
+  "blocks": {
+    "add_in_bulk": {
+      "name": "Add in bulk button",
+      "header": {
+        "content": "Add the current product and a recommended product to the cart in one click."
+      },
+      "settings": {
+        "style_class": {
+          "label": "Additional button CSS classes"
+        },
+        "helper_text": {
+          "label": "Helper text"
+        }
+      },
+      "presets": {
+        "default": {
+          "name": "Add in bulk button"
+        }
+      },
+      "button_label": "Add both products to cart"
+    }
+  }
+}
