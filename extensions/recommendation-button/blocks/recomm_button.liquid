@@ -1,0 +1,117 @@
+{%- comment -%}
+  Bulk Button App Block
+
+  - On product pages:
+    - If product.metafields.custom.product_recomm exists,
+      override the button link with that product’s URL.
+  - Elsewhere:
+    - Use block.settings.link.
+{%- endcomment -%}
+
+{%- liquid
+  assign final_link = block.settings.link
+
+  if request.page_type == 'product' and product
+    assign rec_product = product.metafields.custom.product_recomm.value | default: nil
+    if rec_product
+      assign final_link = rec_product.url
+    endif
+  endif
+-%}
+
+{%- if final_link != blank -%}
+  <a
+    href="{{ final_link }}"
+    class="app-bulk-button app-bulk-button--{{ block.settings.style }}"
+    {% if block.settings.open_in_new_tab %}target="_blank" rel="noopener"{% endif %}
+    style="
+      width: {% if block.settings.width == 'custom' %}{{ block.settings.custom_width }}%{% else %}auto{% endif %};
+    "
+  >
+    {{ block.settings.label }}
+  </a>
+{%- endif -%}
+
+<style>
+  .app-bulk-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .app-bulk-button--primary {
+    background: #000;
+    color: #fff;
+  }
+
+  .app-bulk-button--secondary {
+    background: #f2f2f2;
+    color: #000;
+  }
+
+  .app-bulk-button--link {
+    background: none;
+    padding: 0;
+    color: #000;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Bulk Button (App)",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Button label",
+      "default": "View recommendations"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Fallback link"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "Open in new tab",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "primary", "label": "Primary" },
+        { "value": "secondary", "label": "Secondary" },
+        { "value": "link", "label": "Link" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Width",
+      "options": [
+        { "value": "auto", "label": "Fit content" },
+        { "value": "custom", "label": "Custom width" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "label": "Custom width (%)",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 100
+    }
+  ]
+}
+{% endschema %}
